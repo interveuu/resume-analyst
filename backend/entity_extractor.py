@@ -49,7 +49,9 @@ def _get_client():
 # Cache layer  (in-memory + optional disk persistence)
 # ---------------------------------------------------------------------------
 _cache: Dict[str, dict] = {}
-_CACHE_DIR = Path(__file__).parent / ".extraction_cache"
+# Put extraction cache in the root folder rather than inside backend/ to keep the backend directory clean,
+# or we can put it in the backend folder. Let's make it relative to this file's parent directory.
+_CACHE_DIR = Path(__file__).parent.parent / ".extraction_cache"
 
 
 def _cache_key(prefix: str, text: str) -> str:

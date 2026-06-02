@@ -32,10 +32,13 @@ class EmbeddingCache:
     """Persistent embedding cache with content-hash based lookup."""
 
     def __init__(self, cache_dir: str = ".embedding_cache"):
+        # Make cache directory in the workspace root, not inside backend/
         if os.environ.get("VERCEL") == "1":
             self.cache_dir = Path("/tmp") / cache_dir
         else:
-            self.cache_dir = Path(cache_dir)
+            # Reorganize path to be in workspace root
+            base_dir = Path(__file__).parent.parent
+            self.cache_dir = base_dir / cache_dir
             
         self.embeddings_dir = self.cache_dir / "embeddings"
         self.faiss_dir = self.cache_dir / "faiss_stores"

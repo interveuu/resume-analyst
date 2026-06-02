@@ -91,7 +91,7 @@ def _get_pipeline():
         return _pipeline_modules
 
     try:
-        from main import (
+        from backend.main import (
             load_cvs_from_folder,
             split_docs,
             create_vectorstore,
@@ -100,7 +100,7 @@ def _get_pipeline():
             rank,
             html_to_plain_text,
         )
-        from entity_extractor import parse_jd_profile
+        from backend.entity_extractor import parse_jd_profile
 
         _pipeline_modules = {
             "load_cvs_from_folder": load_cvs_from_folder,
@@ -502,7 +502,7 @@ def retrieve_top_chunks(req: RetrieveChunksRequest):
     try:
         from langchain_core.documents import Document
         from langchain_openai import OpenAIEmbeddings
-        from embedding_cache import get_embedding_cache
+        from backend.embedding_cache import get_embedding_cache
         import numpy as np
 
         docs = []
@@ -571,7 +571,7 @@ def evaluate_candidate(req: EvaluateCandidateRequest):
         raise HTTPException(status_code=503, detail="Pipeline not loaded")
 
     try:
-        from entity_extractor import extract_candidate_profile
+        from backend.entity_extractor import extract_candidate_profile
         from langchain_openai import ChatOpenAI
         from langchain_core.messages import SystemMessage, HumanMessage
         import json
