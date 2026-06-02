@@ -1,0 +1,16 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+python-multipart==0.0.9
+python-dotenv==1.0.1
+langchain
+langchain-community
+langchain-core
+langchain-openai
+langchain-text-splitters
+pypdf
+docx2txt
+numpy<2.0.0
+openai
+pydantic==2.9.0
+aiofiles==24.1.0
+faiss-cpu
